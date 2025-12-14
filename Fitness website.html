@@ -1,0 +1,3074 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitTrack Pro - Advanced Fitness & Nutrition Tracker</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="icon" href="favicon.ico">
+    <link rel="icon" href="images.jpg">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #2e5bff;
+            --primary-dark: #1a3fd9;
+            --secondary: #00c9a7;
+            --secondary-dark: #00a88a;
+            --danger: #ff4757;
+            --warning: #ff9f43;
+            --success: #2ed573;
+            --info: #3742fa;
+            --light: #f8f9fa;
+            --dark: #2c3e50;
+            --gray: #7f8c8d;
+            --light-gray: #ecf0f1;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --shadow-dark: 0 10px 30px rgba(0, 0, 0, 0.15);
+            --radius: 12px;
+            --transition: all 0.3s ease;
+            --gradient-primary: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            --gradient-secondary: linear-gradient(135deg, var(--secondary) 0%, #8fd3f4 100%);
+        }
+
+        body {
+            background-color: #f5f7fb;
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 20px 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.8rem;
+            font-weight: 800;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo i {
+            color: var(--secondary);
+            background: white;
+            padding: 10px;
+            border-radius: 50%;
+        }
+
+        .desktop-nav {
+            display: flex;
+        }
+
+        .desktop-nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        .desktop-nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            padding: 8px 15px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .desktop-nav a:hover, .desktop-nav a.active {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+            padding: 5px;
+            border-radius: 5px;
+            transition: var(--transition);
+        }
+
+        .mobile-menu-btn:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Mobile Navigation Overlay */
+        .mobile-nav-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 9999;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .mobile-nav-overlay.active {
+            display: flex;
+        }
+
+        .mobile-nav-close {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+
+        .mobile-nav {
+            width: 90%;
+            max-width: 400px;
+        }
+
+        .mobile-nav ul {
+            list-style: none;
+            text-align: center;
+        }
+
+        .mobile-nav li {
+            margin: 20px 0;
+        }
+
+        .mobile-nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.8rem;
+            font-weight: 600;
+            display: block;
+            padding: 15px;
+            border-radius: 10px;
+            transition: var(--transition);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .mobile-nav a:hover, .mobile-nav a.active {
+            background: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 100px 0;
+            background: linear-gradient(rgba(46, 91, 255, 0.05), rgba(0, 201, 167, 0.05));
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(46, 91, 255, 0.1) 0%, rgba(46, 91, 255, 0) 70%);
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 25px;
+            color: var(--primary);
+            line-height: 1.2;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            color: var(--gray);
+            max-width: 900px;
+            margin: 0 auto 50px;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-top: 50px;
+        }
+
+        .hero-stat {
+            background: white;
+            padding: 25px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            min-width: 200px;
+            transition: var(--transition);
+        }
+
+        .hero-stat:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-dark);
+        }
+
+        .hero-stat h3 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .hero-stat p {
+            font-size: 1rem;
+            color: var(--gray);
+            margin: 0;
+        }
+
+        /* Dashboard Section */
+        .dashboard {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            color: var(--dark);
+            font-size: 2.8rem;
+            position: relative;
+            font-weight: 800;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 120px;
+            height: 5px;
+            background: var(--gradient-primary);
+            margin: 20px auto;
+            border-radius: 5px;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-dark);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient-primary);
+        }
+
+        .card-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            font-size: 2rem;
+            color: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-icon.protein {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff9a9e 100%);
+        }
+
+        .card-icon.calories {
+            background: linear-gradient(135deg, #4d96ff 0%, #6bc5ff 100%);
+        }
+
+        .card-icon.target {
+            background: linear-gradient(135deg, #ffa502 0%, #ffcc33 100%);
+        }
+
+        .card-icon.remaining {
+            background: linear-gradient(135deg, #2ed573 0%, #7bed9f 100%);
+        }
+
+        .card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+            font-weight: 700;
+        }
+
+        .card-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .card-value.protein {
+            color: #ff6b6b;
+        }
+
+        .card-value.calories {
+            color: #4d96ff;
+        }
+
+        .card-value.target {
+            color: #ffa502;
+        }
+
+        .card-value.remaining {
+            color: #2ed573;
+        }
+
+        .progress-bar {
+            height: 10px;
+            background-color: var(--light-gray);
+            border-radius: 5px;
+            margin-top: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 5px;
+            transition: width 1s ease;
+        }
+
+        .progress-fill.protein {
+            background: linear-gradient(to right, #ff6b6b, #ff9a9e);
+        }
+
+        .progress-fill.calories {
+            background: linear-gradient(to right, #4d96ff, #6bc5ff);
+        }
+
+        /* Calculators Section */
+        .calculators {
+            padding: 80px 0;
+            background-color: var(--light);
+        }
+
+        .tabs {
+            display: flex;
+            margin-bottom: 40px;
+            border-bottom: 3px solid var(--light-gray);
+            overflow-x: auto;
+            padding-bottom: 5px;
+        }
+
+        .tab {
+            padding: 18px 35px;
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--gray);
+            cursor: pointer;
+            transition: var(--transition);
+            white-space: nowrap;
+            position: relative;
+        }
+
+        .tab.active {
+            color: var(--primary);
+        }
+
+        .tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--primary);
+            border-radius: 5px;
+        }
+
+        .tab-content {
+            display: none;
+            background: white;
+            border-radius: var(--radius);
+            padding: 40px;
+            box-shadow: var(--shadow);
+            animation: fadeIn 0.5s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .calculator-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .calculator-header h3 {
+            font-size: 1.8rem;
+            color: var(--primary);
+        }
+
+        .calculator-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 700;
+            color: var(--dark);
+            font-size: 1.1rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 16px;
+            border: 2px solid var(--light-gray);
+            border-radius: 10px;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            background: #fafafa;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(46, 91, 255, 0.15);
+            background: white;
+        }
+
+        .calculator-result {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+            border-radius: var(--radius);
+            padding: 30px;
+            margin-top: 40px;
+            border-left: 6px solid var(--primary);
+        }
+
+        .calculator-result h4 {
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .calculator-result p {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+
+        .calculator-result .highlight {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-top: 15px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .result-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .result-item {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .result-value {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        /* Food Logger Section */
+        .food-logger {
+            padding: 80px 0;
+        }
+
+        .food-input-section {
+            background: white;
+            border-radius: var(--radius);
+            padding: 40px;
+            box-shadow: var(--shadow);
+            margin-bottom: 50px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .food-input-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient-primary);
+        }
+
+        .food-input-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            padding: 16px 35px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(46, 91, 255, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--light-gray);
+            color: var(--dark);
+        }
+
+        .btn-secondary:hover {
+            background: #dfe6e9;
+            transform: translateY(-3px);
+        }
+
+        .btn-danger {
+            background: linear-gradient(to right, #ff4757, #ff6b81);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 71, 87, 0.3);
+        }
+
+        .food-log {
+            background: white;
+            border-radius: var(--radius);
+            padding: 40px;
+            box-shadow: var(--shadow);
+        }
+
+        .food-log-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .food-log-header h3 {
+            font-size: 2rem;
+            color: var(--dark);
+        }
+
+        .food-table-container {
+            overflow-x: auto;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .food-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 800px;
+        }
+
+        .food-table th {
+            background-color: var(--primary);
+            color: white;
+            padding: 20px;
+            text-align: left;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .food-table td {
+            padding: 20px;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .food-table tr:hover {
+            background-color: #f9f9f9;
+        }
+
+        .food-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .action-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: var(--transition);
+            padding: 8px;
+            border-radius: 5px;
+        }
+
+        .action-btn.delete {
+            color: var(--danger);
+        }
+
+        .action-btn.delete:hover {
+            background-color: rgba(255, 71, 87, 0.1);
+            transform: scale(1.2);
+        }
+
+        .action-btn.edit {
+            color: var(--primary);
+        }
+
+        .action-btn.edit:hover {
+            background-color: rgba(46, 91, 255, 0.1);
+            transform: scale(1.2);
+        }
+
+        /* Visualization Section */
+        .visualization {
+            padding: 80px 0;
+            background-color: var(--light);
+        }
+
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 30px;
+        }
+
+        .chart-container {
+            background: white;
+            border-radius: var(--radius);
+            padding: 40px;
+            box-shadow: var(--shadow);
+        }
+
+        .chart-container h3 {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            color: var(--primary);
+            text-align: center;
+        }
+
+        .chart {
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+            border-radius: 10px;
+            color: var(--gray);
+            font-size: 1.2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Notes Section */
+        .notes-section {
+            padding: 80px 0;
+        }
+
+        .notes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .note-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 35px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .note-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-dark);
+        }
+
+        .note-card h4 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .note-card h4 i {
+            color: var(--secondary);
+            background: rgba(0, 201, 167, 0.1);
+            padding: 12px;
+            border-radius: 50%;
+        }
+
+        /* Chatbot Section */
+        .chatbot-section {
+            padding: 80px 0;
+            background-color: var(--light);
+        }
+
+        .chatbot-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: var(--radius);
+            padding: 40px;
+            box-shadow: var(--shadow);
+        }
+
+        .chatbot-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .chatbot-avatar {
+            width: 70px;
+            height: 70px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+        }
+
+        .chatbot-header h3 {
+            font-size: 2rem;
+            color: var(--primary);
+        }
+
+        .chatbot-messages {
+            height: 400px;
+            overflow-y: auto;
+            padding: 20px;
+            background: #fafafa;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .message {
+            max-width: 80%;
+            padding: 15px 20px;
+            border-radius: 20px;
+            font-size: 1.1rem;
+        }
+
+        .message.user {
+            background: var(--primary);
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 5px;
+        }
+
+        .message.bot {
+            background: var(--light-gray);
+            color: var(--dark);
+            align-self: flex-start;
+            border-bottom-left-radius: 5px;
+        }
+
+        .food-info {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 15px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .food-info h5 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .food-info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+        }
+
+        .food-info-item {
+            text-align: center;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .food-info-value {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .chatbot-input {
+            display: flex;
+            gap: 15px;
+        }
+
+        .chatbot-input input {
+            flex: 1;
+            padding: 18px;
+            border: 2px solid var(--light-gray);
+            border-radius: 10px;
+            font-size: 1.1rem;
+            transition: var(--transition);
+        }
+
+        .chatbot-input input:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(46, 91, 255, 0.15);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 80px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.6rem;
+            margin-bottom: 25px;
+            color: var(--secondary);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-links a:hover {
+            color: white;
+            padding-left: 10px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .social-link {
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            background: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid #34495e;
+            color: #bdc3c7;
+            font-size: 1rem;
+        }
+
+        /* Chatbot Toggle Button */
+        .chatbot-toggle {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 70px;
+            height: 70px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(46, 91, 255, 0.4);
+            z-index: 999;
+            transition: var(--transition);
+        }
+
+        .chatbot-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 30px rgba(46, 91, 255, 0.6);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .section-title {
+                font-size: 2.5rem;
+            }
+            
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.6rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+            
+            .desktop-nav {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero-stats {
+                gap: 20px;
+            }
+            
+            .hero-stat {
+                min-width: 170px;
+                padding: 20px;
+            }
+            
+            .hero-stat h3 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                padding: 70px 0;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+                margin-bottom: 40px;
+            }
+            
+            .hero-stats {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .hero-stat {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .tab {
+                padding: 15px 25px;
+                font-size: 1rem;
+            }
+            
+            .card {
+                padding: 25px;
+            }
+            
+            .food-input-section, .food-log, .chart-container, .calculator-result {
+                padding: 30px;
+            }
+            
+            .chatbot-container {
+                padding: 30px;
+            }
+            
+            .chatbot-messages {
+                height: 300px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .section-title {
+                font-size: 1.6rem;
+            }
+            
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .calculator-form {
+                grid-template-columns: 1fr;
+            }
+            
+            .food-input-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .tab {
+                padding: 12px 20px;
+                font-size: 0.9rem;
+            }
+            
+            .btn {
+                padding: 14px 25px;
+                font-size: 1rem;
+            }
+            
+            .chatbot-toggle {
+                width: 60px;
+                height: 60px;
+                font-size: 1.5rem;
+                bottom: 20px;
+                right: 20px;
+            }
+            
+            .notes-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Utility Classes */
+        .text-center {
+            text-align: center;
+        }
+        
+        .mt-4 {
+            margin-top: 1.5rem;
+        }
+        
+        .mb-4 {
+            margin-bottom: 1.5rem;
+        }
+        
+        .d-flex {
+            display: flex;
+        }
+        
+        .justify-between {
+            justify-content: space-between;
+        }
+        
+        .align-center {
+            align-items: center;
+        }
+        
+        .gap-2 {
+            gap: 20px;
+        }
+        
+        .w-100 {
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-dumbbell"></i>
+                    <span>FitTrack Pro</span>
+                </div>
+                
+                <nav class="desktop-nav">
+                    <ul>
+                        <li><a href="#dashboard" class="active"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                        <li><a href="#calculators"><i class="fas fa-calculator"></i> Calculators</a></li>
+                        <li><a href="#food-logger"><i class="fas fa-utensils"></i> Food Logger</a></li>
+                        <li><a href="#visualization"><i class="fas fa-chart-bar"></i> Visualization</a></li>
+                        <li><a href="#chatbot"><i class="fas fa-robot"></i> Nutrition Bot</a></li>
+                        <li><a href="#notes"><i class="fas fa-sticky-note"></i> Notes</a></li>
+                    </ul>
+                </nav>
+                
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Overlay -->
+    <div class="mobile-nav-overlay" id="mobileNavOverlay">
+        <button class="mobile-nav-close" id="mobileNavClose">
+            <i class="fas fa-times"></i>
+        </button>
+        <nav class="mobile-nav">
+            <ul>
+                <li><a href="#dashboard" class="active"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                <li><a href="#calculators"><i class="fas fa-calculator"></i> Calculators</a></li>
+                <li><a href="#food-logger"><i class="fas fa-utensils"></i> Food Logger</a></li>
+                <li><a href="#visualization"><i class="fas fa-chart-bar"></i> Visualization</a></li>
+                <li><a href="#chatbot"><i class="fas fa-robot"></i> Nutrition Bot</a></li>
+                <li><a href="#notes"><i class="fas fa-sticky-note"></i> Notes</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Advanced Fitness & Nutrition Tracker</h1>
+                <p>Track your calories, maximize protein intake, calculate your fitness needs, and achieve your health goals with our comprehensive tracking tools and AI-powered nutrition assistant.</p>
+                <a href="#dashboard" class="btn btn-primary">
+                    Start Tracking Now <i class="fas fa-arrow-right"></i>
+                </a>
+                
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <h3 id="hero-protein">0g</h3>
+                        <p>Protein Today</p>
+                    </div>
+                    <div class="hero-stat">
+                        <h3 id="hero-calories">0</h3>
+                        <p>Calories Today</p>
+                    </div>
+                    <div class="hero-stat">
+                        <h3>150g</h3>
+                        <p>Protein Target</p>
+                    </div>
+                    <div class="hero-stat">
+                        <h3>2200</h3>
+                        <p>Calorie Target</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section id="dashboard" class="dashboard">
+        <div class="container">
+            <h2 class="section-title">Today's Nutrition Dashboard</h2>
+            <div class="dashboard-grid">
+                <div class="card">
+                    <div class="card-icon protein">
+                        <i class="fas fa-drumstick-bite"></i>
+                    </div>
+                    <h3>Protein Intake</h3>
+                    <div class="card-value protein" id="protein-intake">0g</div>
+                    <p>Out of <span id="protein-target">150g</span> target</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill protein" id="protein-progress" style="width: 0%"></div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-icon calories">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <h3>Calories Consumed</h3>
+                    <div class="card-value calories" id="calories-consumed">0</div>
+                    <p>Out of <span id="calories-target">2200</span> target</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill calories" id="calories-progress" style="width: 0%"></div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-icon target">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h3>Daily Target</h3>
+                    <div class="card-value target">2200 cal</div>
+                    <p>Based on your fitness goals</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 100%; background: var(--light-gray);"></div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-icon remaining">
+                        <i class="fas fa-hourglass-half"></i>
+                    </div>
+                    <h3>Remaining</h3>
+                    <div class="card-value remaining" id="calories-remaining">2200</div>
+                    <p>Calories left for today</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill remaining" id="remaining-progress" style="width: 100%"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center">
+                <p><strong>Tip:</strong> To maximize muscle growth, aim for at least 1.6g of protein per kg of body weight daily. Spread protein intake across 4-5 meals for optimal absorption.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calculators Section -->
+    <section id="calculators" class="calculators">
+        <div class="container">
+            <h2 class="section-title">Fitness Calculators</h2>
+            <div class="tabs">
+                <button class="tab active" data-tab="calorie-calculator">Calorie Calculator</button>
+                <button class="tab" data-tab="protein-calculator">Protein Calculator</button>
+                <button class="tab" data-tab="bmr-calculator">BMR Calculator</button>
+                <button class="tab" data-tab="body-fat-calculator">Body Fat Estimator</button>
+                <button class="tab" data-tab="water-calculator">Water Calculator</button>
+            </div>
+            
+            <div class="tab-content active" id="calorie-calculator">
+                <div class="calculator-header">
+                    <h3>Daily Calorie Needs Calculator</h3>
+                    <button class="btn btn-primary" id="calculate-calories">
+                        <i class="fas fa-calculator"></i> Calculate
+                    </button>
+                </div>
+                <p class="mb-4">Calculate your daily calorie requirements based on your goals (weight loss, maintenance, or muscle gain).</p>
+                
+                <form class="calculator-form" id="calorie-form">
+                    <div class="form-group">
+                        <label for="age">Age</label>
+                        <input type="number" id="age" class="form-control" value="30" min="15" max="100">
+                    </div>
+                    <div class="form-group">
+                        <label for="gender">Gender</label>
+                        <select id="gender" class="form-control">
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="weight">Weight (kg)</label>
+                        <input type="number" id="weight" class="form-control" value="75" min="30" max="200">
+                    </div>
+                    <div class="form-group">
+                        <label for="height">Height (cm)</label>
+                        <input type="number" id="height" class="form-control" value="175" min="100" max="250">
+                    </div>
+                    <div class="form-group">
+                        <label for="activity">Activity Level</label>
+                        <select id="activity" class="form-control">
+                            <option value="1.2">Sedentary (little or no exercise)</option>
+                            <option value="1.375">Lightly active (light exercise 1-3 days/week)</option>
+                            <option value="1.55" selected>Moderately active (moderate exercise 3-5 days/week)</option>
+                            <option value="1.725">Very active (hard exercise 6-7 days/week)</option>
+                            <option value="1.9">Extra active (very hard exercise & physical job)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="goal">Goal</label>
+                        <select id="goal" class="form-control">
+                            <option value="lose">Weight Loss (500 cal deficit)</option>
+                            <option value="maintain" selected>Maintain Weight</option>
+                            <option value="gain">Muscle Gain (300 cal surplus)</option>
+                        </select>
+                    </div>
+                </form>
+                
+                <div class="calculator-result" id="calorie-result">
+                    <h4>Your Daily Calorie Needs</h4>
+                    <p>Based on your inputs, your daily calorie requirement is:</p>
+                    <div class="highlight" id="calorie-result-value">2200 calories</div>
+                    
+                    <div class="result-grid">
+                        <div class="result-item">
+                            <div class="result-value" id="result-protein">150g</div>
+                            <p>Protein</p>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-value" id="result-carbs">247g</div>
+                            <p>Carbs</p>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-value" id="result-fat">68g</div>
+                            <p>Fat</p>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-value" id="result-water">2.7L</div>
+                            <p>Water</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="protein-calculator">
+                <div class="calculator-header">
+                    <h3>Protein Requirements Calculator</h3>
+                    <button class="btn btn-primary" id="calculate-protein">
+                        <i class="fas fa-calculator"></i> Calculate
+                    </button>
+                </div>
+                <p class="mb-4">Calculate your optimal daily protein intake based on your fitness goals and activity level.</p>
+                
+                <form class="calculator-form" id="protein-form">
+                    <div class="form-group">
+                        <label for="protein-weight">Weight (kg)</label>
+                        <input type="number" id="protein-weight" class="form-control" value="75" min="30" max="200">
+                    </div>
+                    <div class="form-group">
+                        <label for="protein-goal">Fitness Goal</label>
+                        <select id="protein-goal" class="form-control">
+                            <option value="sedentary">Sedentary (little exercise)</option>
+                            <option value="general" selected>General Fitness</option>
+                            <option value="endurance">Endurance Athlete</option>
+                            <option value="muscle">Muscle Building</option>
+                            <option value="cutting">Fat Loss / Cutting</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="protein-frequency">Workout Frequency</label>
+                        <select id="protein-frequency" class="form-control">
+                            <option value="1-2">1-2 days per week</option>
+                            <option value="3-4" selected>3-4 days per week</option>
+                            <option value="5-6">5-6 days per week</option>
+                            <option value="daily">Daily intense training</option>
+                        </select>
+                    </div>
+                </form>
+                
+                <div class="calculator-result" id="protein-result">
+                    <h4>Your Daily Protein Requirements</h4>
+                    <p>Based on your inputs, your optimal daily protein intake is:</p>
+                    <div class="highlight" id="protein-result-value">150g protein per day</div>
+                    <p class="mt-4"><strong>Why this amount?</strong></p>
+                    <p>For muscle building and recovery, research recommends 1.6-2.2g of protein per kg of body weight.</p>
+                    <p>Spread your protein intake across 3-5 meals for optimal absorption and muscle protein synthesis.</p>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="bmr-calculator">
+                <div class="calculator-header">
+                    <h3>Basal Metabolic Rate (BMR) Calculator</h3>
+                    <button class="btn btn-primary" id="calculate-bmr">
+                        <i class="fas fa-calculator"></i> Calculate
+                    </button>
+                </div>
+                <p class="mb-4">Calculate your BMR - the number of calories your body needs at rest to maintain basic functions.</p>
+                
+                <form class="calculator-form" id="bmr-form">
+                    <div class="form-group">
+                        <label for="bmr-age">Age</label>
+                        <input type="number" id="bmr-age" class="form-control" value="30" min="15" max="100">
+                    </div>
+                    <div class="form-group">
+                        <label for="bmr-gender">Gender</label>
+                        <select id="bmr-gender" class="form-control">
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="bmr-weight">Weight (kg)</label>
+                        <input type="number" id="bmr-weight" class="form-control" value="75" min="30" max="200">
+                    </div>
+                    <div class="form-group">
+                        <label for="bmr-height">Height (cm)</label>
+                        <input type="number" id="bmr-height" class="form-control" value="175" min="100" max="250">
+                    </div>
+                </form>
+                
+                <div class="calculator-result" id="bmr-result">
+                    <h4>Your Basal Metabolic Rate</h4>
+                    <p>Your BMR is the number of calories your body needs at complete rest to maintain basic functions like breathing, circulation, and cell production.</p>
+                    <div class="highlight" id="bmr-result-value">1680 calories/day</div>
+                    <p class="mt-4"><strong>Factors affecting BMR:</strong></p>
+                    <ul>
+                        <li>Age: BMR decreases with age</li>
+                        <li>Gender: Men typically have higher BMR than women</li>
+                        <li>Body composition: More muscle mass increases BMR</li>
+                        <li>Genetics: Some people naturally have faster metabolism</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="body-fat-calculator">
+                <div class="calculator-header">
+                    <h3>Body Fat Percentage Estimator</h3>
+                    <button class="btn btn-primary" id="calculate-body-fat">
+                        <i class="fas fa-calculator"></i> Calculate
+                    </button>
+                </div>
+                <p class="mb-4">Estimate your body fat percentage using basic measurements (Navy Method).</p>
+                
+                <form class="calculator-form" id="body-fat-form">
+                    <div class="form-group">
+                        <label for="body-fat-gender">Gender</label>
+                        <select id="body-fat-gender" class="form-control">
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="waist">Waist Circumference (cm)</label>
+                        <input type="number" id="waist" class="form-control" value="85" min="50" max="200">
+                    </div>
+                    <div class="form-group">
+                        <label for="neck">Neck Circumference (cm)</label>
+                        <input type="number" id="neck" class="form-control" value="40" min="20" max="60">
+                    </div>
+                    <div class="form-group" id="hip-group">
+                        <label for="hips">Hip Circumference (cm) - Women only</label>
+                        <input type="number" id="hips" class="form-control" value="95" min="60" max="150">
+                    </div>
+                </form>
+                
+                <div class="calculator-result" id="body-fat-result">
+                    <h4>Your Estimated Body Fat Percentage</h4>
+                    <p>Based on your measurements, your estimated body fat percentage is:</p>
+                    <div class="highlight" id="body-fat-result-value">20%</div>
+                    <div class="result-grid mt-4">
+                        <div class="result-item">
+                            <div class="result-value">2-5%</div>
+                            <p>Essential (Men)</p>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-value">10-13%</div>
+                            <p>Essential (Women)</p>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-value">6-13%</div>
+                            <p>Athletes (Men)</p>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-value">14-20%</div>
+                            <p>Athletes (Women)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="water-calculator">
+                <div class="calculator-header">
+                    <h3>Daily Water Intake Calculator</h3>
+                    <button class="btn btn-primary" id="calculate-water">
+                        <i class="fas fa-calculator"></i> Calculate
+                    </button>
+                </div>
+                <p class="mb-4">Calculate how much water you should drink daily based on your weight, activity level, and climate.</p>
+                
+                <form class="calculator-form" id="water-form">
+                    <div class="form-group">
+                        <label for="water-weight">Weight (kg)</label>
+                        <input type="number" id="water-weight" class="form-control" value="75" min="30" max="200">
+                    </div>
+                    <div class="form-group">
+                        <label for="water-activity">Activity Level</label>
+                        <select id="water-activity" class="form-control">
+                            <option value="1">Sedentary (little or no exercise)</option>
+                            <option value="1.2" selected>Moderately active</option>
+                            <option value="1.5">Very active</option>
+                            <option value="1.7">Extremely active</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="water-climate">Climate</label>
+                        <select id="water-climate" class="form-control">
+                            <option value="1">Temperate</option>
+                            <option value="1.2" selected>Hot/Humid</option>
+                            <option value="1.5">Very Hot/Dry</option>
+                        </select>
+                    </div>
+                </form>
+                
+                <div class="calculator-result" id="water-result">
+                    <h4>Your Daily Water Needs</h4>
+                    <p>Based on your inputs, your optimal daily water intake is:</p>
+                    <div class="highlight" id="water-result-value">2.7 Liters</div>
+                    <p class="mt-4"><strong>Why hydration matters:</strong></p>
+                    <p>Proper hydration is essential for muscle function, nutrient transport, temperature regulation, and overall health. Dehydration can impair physical and cognitive performance.</p>
+                    <p><strong>Tips:</strong> Drink water throughout the day, not just when thirsty. Monitor urine color (pale yellow is ideal).</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Food Logger Section -->
+    <section id="food-logger" class="food-logger">
+        <div class="container">
+            <h2 class="section-title">Daily Food Logger</h2>
+            <div class="food-input-section">
+                <h3 class="mb-4">Add Food to Your Daily Log</h3>
+                <div class="food-input-grid">
+                    <div class="form-group">
+                        <label for="food-name">Food Name</label>
+                        <input type="text" id="food-name" class="form-control" placeholder="e.g., Grilled Chicken Breast">
+                    </div>
+                    <div class="form-group">
+                        <label for="food-calories">Calories</label>
+                        <input type="number" id="food-calories" class="form-control" placeholder="Calories">
+                    </div>
+                    <div class="form-group">
+                        <label for="food-protein">Protein (g)</label>
+                        <input type="number" id="food-protein" class="form-control" placeholder="Protein in grams">
+                    </div>
+                    <div class="form-group">
+                        <label for="food-carbs">Carbs (g)</label>
+                        <input type="number" id="food-carbs" class="form-control" placeholder="Carbs in grams" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="food-fat">Fat (g)</label>
+                        <input type="number" id="food-fat" class="form-control" placeholder="Fat in grams" value="0">
+                    </div>
+                </div>
+                <div class="d-flex justify-between align-center">
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-primary" id="add-food">
+                            <i class="fas fa-plus-circle"></i> Add Food
+                        </button>
+                        <button class="btn btn-secondary" id="save-meal">
+                            <i class="fas fa-save"></i> Save as Meal
+                        </button>
+                    </div>
+                    <button class="btn btn-danger" id="clear-foods">
+                        <i class="fas fa-trash-alt"></i> Clear All Foods
+                    </button>
+                </div>
+            </div>
+            
+            <div class="food-log">
+                <div class="food-log-header">
+                    <h3>Today's Food Log</h3>
+                    <div>
+                        <strong>Total:</strong> <span id="total-calories">0</span> calories | 
+                        <span id="total-protein">0</span>g protein |
+                        <span id="total-carbs">0</span>g carbs |
+                        <span id="total-fat">0</span>g fat
+                    </div>
+                </div>
+                <div class="food-table-container">
+                    <table class="food-table">
+                        <thead>
+                            <tr>
+                                <th>Food Item</th>
+                                <th>Calories</th>
+                                <th>Protein (g)</th>
+                                <th>Carbs (g)</th>
+                                <th>Fat (g)</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="food-log-table">
+                            <!-- Food items will be added here dynamically -->
+                            <tr id="no-foods-row">
+                                <td colspan="6" class="text-center">No foods logged yet. Add your first food item above!</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="d-flex justify-between mt-4">
+                    <div>
+                        <button class="btn btn-secondary" id="export-data">
+                            <i class="fas fa-download"></i> Export Data
+                        </button>
+                    </div>
+                    <div>
+                        <button class="btn btn-primary" id="quick-add">
+                            <i class="fas fa-bolt"></i> Quick Add Common Foods
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Visualization Section -->
+    <section id="visualization" class="visualization">
+        <div class="container">
+            <h2 class="section-title">Nutrition Visualization</h2>
+            <div class="charts-grid">
+                <div class="chart-container">
+                    <h3>Macronutrient Distribution</h3>
+                    <div class="chart" id="macronutrient-chart">
+                        <div class="text-center">
+                            <p><i class="fas fa-chart-pie fa-3x mb-3"></i></p>
+                            <p>Macronutrient chart will appear here as you log foods</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <h3>Daily Progress</h3>
+                    <div class="chart" id="progress-chart">
+                        <div class="text-center">
+                            <p><i class="fas fa-chart-bar fa-3x mb-3"></i></p>
+                            <p>Progress bars will appear here as you log foods</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chatbot Section -->
+    <section id="chatbot" class="chatbot-section">
+        <div class="container">
+            <h2 class="section-title">Nutrition Assistant Chatbot</h2>
+            <div class="chatbot-container">
+                <div class="chatbot-header">
+                    <div class="chatbot-avatar">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div>
+                        <h3>FitTrack Nutrition Bot</h3>
+                        <p>Ask me about any food's nutrition facts!</p>
+                    </div>
+                </div>
+                
+                <div class="chatbot-messages" id="chatbot-messages">
+                    <div class="message bot">
+                        Hello! I'm your nutrition assistant. Ask me about any food (like "chicken breast", "banana", or "broccoli") and I'll tell you its nutritional information!
+                    </div>
+                    <div class="message bot">
+                        Try asking: "What's in an apple?" or "Tell me about salmon"
+                    </div>
+                </div>
+                
+                <div class="chatbot-input">
+                    <input type="text" id="chatbot-input" placeholder="Ask about any food (e.g., chicken breast, banana, eggs...)">
+                    <button class="btn btn-primary" id="chatbot-send">
+                        <i class="fas fa-paper-plane"></i> Send
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Notes Section -->
+    <section id="notes" class="notes-section">
+        <div class="container">
+            <h2 class="section-title">Fitness & Nutrition Notes</h2>
+            <div class="notes-grid">
+                <div class="note-card">
+                    <h4><i class="fas fa-lightbulb"></i> Maximizing Protein Intake</h4>
+                    <p>To maximize muscle protein synthesis, aim for 20-40g of protein per meal, spread across 3-5 meals throughout the day. High-quality protein sources include chicken, fish, eggs, dairy, and plant-based options like tofu and lentils. Consume protein within 2 hours post-workout for optimal recovery.</p>
+                </div>
+                <div class="note-card">
+                    <h4><i class="fas fa-fire"></i> Calorie Cycling</h4>
+                    <p>Consider calorie cycling if you're plateauing: eat slightly more calories on workout days and slightly fewer on rest days. This can help with muscle growth while minimizing fat gain. A typical approach is +20% calories on training days and -20% on rest days from your maintenance level.</p>
+                </div>
+                <div class="note-card">
+                    <h4><i class="fas fa-clock"></i> Nutrient Timing</h4>
+                    <p>While total daily intake matters most, consuming protein and carbs within 2 hours post-workout can enhance recovery. Pre-workout nutrition can improve performance, especially for endurance training. For fat loss, some evidence suggests benefits from time-restricted eating (like 16:8 fasting).</p>
+                </div>
+                <div class="note-card">
+                    <h4><i class="fas fa-weight"></i> Tracking Progress</h4>
+                    <p>Weigh yourself consistently (same time, same conditions) and take progress photos monthly. Remember that scale weight can fluctuate daily due to water retention, glycogen stores, and other factors. Track measurements (waist, hips, etc.) alongside weight for a more complete picture.</p>
+                </div>
+                <div class="note-card">
+                    <h4><i class="fas fa-water"></i> Hydration Strategy</h4>
+                    <p>Aim for 30-35ml of water per kg of body weight daily. Increase intake during exercise, in hot climates, or if you consume high protein. Monitor urine color (pale yellow is ideal). Even mild dehydration (2% of body weight) can impair physical and cognitive performance.</p>
+                </div>
+                <div class="note-card">
+                    <h4><i class="fas fa-bed"></i> Sleep & Recovery</h4>
+                    <p>Sleep is crucial for muscle recovery and hormone regulation. Aim for 7-9 hours of quality sleep per night. Poor sleep can increase cortisol (stress hormone) and decrease testosterone and growth hormone, hindering muscle growth and fat loss.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>FitTrack Pro</h3>
+                    <p>Advanced fitness tracking and nutrition analysis tools to help you achieve your health and fitness goals with AI-powered insights.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#dashboard"><i class="fas fa-chevron-right"></i> Dashboard</a></li>
+                        <li><a href="#calculators"><i class="fas fa-chevron-right"></i> Calculators</a></li>
+                        <li><a href="#food-logger"><i class="fas fa-chevron-right"></i> Food Logger</a></li>
+                        <li><a href="#visualization"><i class="fas fa-chevron-right"></i> Visualization</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Calculators</h3>
+                    <ul class="footer-links">
+                        <li><a href="#calculators" data-tab="calorie-calculator"><i class="fas fa-chevron-right"></i> Calorie Calculator</a></li>
+                        <li><a href="#calculators" data-tab="protein-calculator"><i class="fas fa-chevron-right"></i> Protein Calculator</a></li>
+                        <li><a href="#calculators" data-tab="bmr-calculator"><i class="fas fa-chevron-right"></i> BMR Calculator</a></li>
+                        <li><a href="#calculators" data-tab="water-calculator"><i class="fas fa-chevron-right"></i> Water Calculator</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact</h3>
+                    <ul class="footer-links">
+                        <li><a href="mailto:support@fittrackpro.com"><i class="fas fa-envelope"></i> support@fittrackpro.com</a></li>
+                        <li><a href="#"><i class="fas fa-question-circle"></i> FAQ</a></li>
+                        <li><a href="#"><i class="fas fa-shield-alt"></i> Privacy Policy</a></li>
+                        <li><a href="#"><i class="fas fa-file-contract"></i> Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 FitTrack Pro. All rights reserved. This is a demonstration website for fitness tracking functionality.</p>
+                <p class="mt-4">Note: This tool provides estimates based on standard formulas. Consult a healthcare professional for personalized advice.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Chatbot Toggle Button -->
+    <div class="chatbot-toggle" id="chatbotToggle">
+        <i class="fas fa-robot"></i>
+    </div>
+
+    <script>
+        // Enhanced Application State
+        const state = {
+            dailyCalorieTarget: 2200,
+            dailyProteinTarget: 150,
+            dailyWaterTarget: 2700, // ml
+            foods: [],
+            meals: [],
+            userProfile: {
+                age: 30,
+                gender: 'male',
+                weight: 75,
+                height: 175,
+                activity: 'moderate',
+                goal: 'maintain'
+            },
+            bmr: 0,
+            tdee: 0
+        };
+
+        // Food Database for Chatbot
+        const foodDatabase = {
+            "chicken breast": {
+                calories: 165,
+                protein: 31,
+                carbs: 0,
+                fat: 3.6,
+                serving: "100g cooked",
+                benefits: "High in protein, low in fat, excellent for muscle building"
+            },
+            "banana": {
+                calories: 105,
+                protein: 1.3,
+                carbs: 27,
+                fat: 0.4,
+                serving: "1 medium (118g)",
+                benefits: "Rich in potassium, good for energy and recovery"
+            },
+            "broccoli": {
+                calories: 55,
+                protein: 3.7,
+                carbs: 11,
+                fat: 0.6,
+                serving: "100g cooked",
+                benefits: "High in fiber, vitamins C and K, great for overall health"
+            },
+            "salmon": {
+                calories: 206,
+                protein: 22,
+                carbs: 0,
+                fat: 13,
+                serving: "100g cooked",
+                benefits: "Rich in omega-3 fatty acids, excellent for heart health"
+            },
+            "eggs": {
+                calories: 78,
+                protein: 6.3,
+                carbs: 0.6,
+                fat: 5.3,
+                serving: "1 large egg",
+                benefits: "Complete protein source, rich in vitamins and minerals"
+            },
+            "oatmeal": {
+                calories: 158,
+                protein: 5.5,
+                carbs: 27,
+                fat: 3.2,
+                serving: "1 cup cooked",
+                benefits: "High in fiber, good for sustained energy"
+            },
+            "avocado": {
+                calories: 160,
+                protein: 2,
+                carbs: 9,
+                fat: 15,
+                serving: "100g",
+                benefits: "Rich in healthy fats, fiber, and potassium"
+            },
+            "brown rice": {
+                calories: 216,
+                protein: 5,
+                carbs: 45,
+                fat: 1.8,
+                serving: "1 cup cooked",
+                benefits: "Complex carb source, good for sustained energy"
+            },
+            "greek yogurt": {
+                calories: 130,
+                protein: 20,
+                carbs: 9,
+                fat: 0,
+                serving: "200g",
+                benefits: "High in protein and probiotics, great for gut health"
+            },
+            "almonds": {
+                calories: 164,
+                protein: 6,
+                carbs: 6,
+                fat: 14,
+                serving: "1 oz (28g)",
+                benefits: "Rich in healthy fats, vitamin E, and magnesium"
+            },
+            "apple": {
+                calories: 95,
+                protein: 0.5,
+                carbs: 25,
+                fat: 0.3,
+                serving: "1 medium",
+                benefits: "High in fiber and vitamin C"
+            },
+            "spinach": {
+                calories: 23,
+                protein: 2.9,
+                carbs: 3.6,
+                fat: 0.4,
+                serving: "100g raw",
+                benefits: "Rich in iron, vitamins A and K"
+            },
+            "sweet potato": {
+                calories: 114,
+                protein: 2.1,
+                carbs: 27,
+                fat: 0.1,
+                serving: "100g cooked",
+                benefits: "High in vitamin A, fiber, and complex carbs"
+            },
+            "quinoa": {
+                calories: 120,
+                protein: 4.4,
+                carbs: 21,
+                fat: 1.9,
+                serving: "100g cooked",
+                benefits: "Complete protein source, gluten-free"
+            },
+            "tuna": {
+                calories: 132,
+                protein: 29,
+                carbs: 0,
+                fat: 1,
+                serving: "100g canned in water",
+                benefits: "High in protein, low in fat, rich in omega-3"
+            }
+        };
+
+        // DOM Elements
+        const elements = {
+            // Dashboard
+            proteinIntake: document.getElementById('protein-intake'),
+            caloriesConsumed: document.getElementById('calories-consumed'),
+            caloriesRemaining: document.getElementById('calories-remaining'),
+            proteinTarget: document.getElementById('protein-target'),
+            caloriesTarget: document.getElementById('calories-target'),
+            proteinProgress: document.getElementById('protein-progress'),
+            caloriesProgress: document.getElementById('calories-progress'),
+            remainingProgress: document.getElementById('remaining-progress'),
+            
+            // Hero stats
+            heroProtein: document.getElementById('hero-protein'),
+            heroCalories: document.getElementById('hero-calories'),
+            
+            // Food logger
+            foodLogTable: document.getElementById('food-log-table'),
+            noFoodsRow: document.getElementById('no-foods-row'),
+            totalCalories: document.getElementById('total-calories'),
+            totalProtein: document.getElementById('total-protein'),
+            totalCarbs: document.getElementById('total-carbs'),
+            totalFat: document.getElementById('total-fat'),
+            addFoodBtn: document.getElementById('add-food'),
+            clearFoodsBtn: document.getElementById('clear-foods'),
+            saveMealBtn: document.getElementById('save-meal'),
+            exportDataBtn: document.getElementById('export-data'),
+            quickAddBtn: document.getElementById('quick-add'),
+            foodName: document.getElementById('food-name'),
+            foodCalories: document.getElementById('food-calories'),
+            foodProtein: document.getElementById('food-protein'),
+            foodCarbs: document.getElementById('food-carbs'),
+            foodFat: document.getElementById('food-fat'),
+            
+            // Calculators
+            tabs: document.querySelectorAll('.tab'),
+            tabContents: document.querySelectorAll('.tab-content'),
+            calculateCaloriesBtn: document.getElementById('calculate-calories'),
+            calculateProteinBtn: document.getElementById('calculate-protein'),
+            calculateBmrBtn: document.getElementById('calculate-bmr'),
+            calculateBodyFatBtn: document.getElementById('calculate-body-fat'),
+            calculateWaterBtn: document.getElementById('calculate-water'),
+            calorieResultValue: document.getElementById('calorie-result-value'),
+            proteinResultValue: document.getElementById('protein-result-value'),
+            bmrResultValue: document.getElementById('bmr-result-value'),
+            bodyFatResultValue: document.getElementById('body-fat-result-value'),
+            waterResultValue: document.getElementById('water-result-value'),
+            hipGroup: document.getElementById('hip-group'),
+            bodyFatGender: document.getElementById('body-fat-gender'),
+            
+            // Result values
+            resultProtein: document.getElementById('result-protein'),
+            resultCarbs: document.getElementById('result-carbs'),
+            resultFat: document.getElementById('result-fat'),
+            resultWater: document.getElementById('result-water'),
+            
+            // Chatbot
+            chatbotMessages: document.getElementById('chatbot-messages'),
+            chatbotInput: document.getElementById('chatbot-input'),
+            chatbotSend: document.getElementById('chatbot-send'),
+            chatbotToggle: document.getElementById('chatbotToggle'),
+            
+            // Mobile navigation
+            mobileMenuBtn: document.getElementById('mobileMenuBtn'),
+            mobileNavOverlay: document.getElementById('mobileNavOverlay'),
+            mobileNavClose: document.getElementById('mobileNavClose')
+        };
+
+        // Initialize the app
+        function init() {
+            // Load saved data from localStorage
+            loadFromStorage();
+            
+            // Update dashboard and UI
+            updateDashboard();
+            
+            // Set up event listeners
+            setupEventListeners();
+            
+            // Calculate initial values
+            calculateCalorieNeeds();
+            calculateProteinNeeds();
+            calculateBMR();
+            calculateWaterNeeds();
+            
+            // Update body fat form based on gender
+            updateBodyFatForm();
+            
+            // Initialize chatbot with welcome message
+            setTimeout(() => {
+                addBotMessage("Hi! I can help you with nutrition information. Just type the name of any food (like 'chicken', 'banana', or 'salmon') and I'll tell you all about its nutritional value!");
+            }, 1000);
+        }
+
+        // Load data from localStorage
+        function loadFromStorage() {
+            // Load foods
+            const savedFoods = localStorage.getItem('fitTrackFoods');
+            if (savedFoods) {
+                state.foods = JSON.parse(savedFoods);
+            }
+            
+            // Load meals
+            const savedMeals = localStorage.getItem('fitTrackMeals');
+            if (savedMeals) {
+                state.meals = JSON.parse(savedMeals);
+            }
+            
+            // Load user profile
+            const savedProfile = localStorage.getItem('fitTrackProfile');
+            if (savedProfile) {
+                state.userProfile = JSON.parse(savedProfile);
+                // Update form values
+                document.getElementById('age').value = state.userProfile.age;
+                document.getElementById('gender').value = state.userProfile.gender;
+                document.getElementById('weight').value = state.userProfile.weight;
+                document.getElementById('height').value = state.userProfile.height;
+            }
+        }
+
+        // Save data to localStorage
+        function saveToStorage() {
+            localStorage.setItem('fitTrackFoods', JSON.stringify(state.foods));
+            localStorage.setItem('fitTrackMeals', JSON.stringify(state.meals));
+            localStorage.setItem('fitTrackProfile', JSON.stringify(state.userProfile));
+        }
+
+        // Update dashboard with current values
+        function updateDashboard() {
+            let totalCalories = 0;
+            let totalProtein = 0;
+            let totalCarbs = 0;
+            let totalFat = 0;
+            
+            state.foods.forEach(food => {
+                totalCalories += parseInt(food.calories) || 0;
+                totalProtein += parseInt(food.protein) || 0;
+                totalCarbs += parseInt(food.carbs) || 0;
+                totalFat += parseInt(food.fat) || 0;
+            });
+            
+            // Calculate percentages
+            const proteinPercent = Math.min(100, (totalProtein / state.dailyProteinTarget * 100));
+            const caloriesPercent = Math.min(100, (totalCalories / state.dailyCalorieTarget * 100));
+            const remainingPercent = Math.max(0, 100 - caloriesPercent);
+            
+            // Update dashboard elements
+            elements.proteinIntake.textContent = `${totalProtein}g`;
+            elements.caloriesConsumed.textContent = totalCalories;
+            elements.caloriesRemaining.textContent = Math.max(0, state.dailyCalorieTarget - totalCalories);
+            elements.totalCalories.textContent = totalCalories;
+            elements.totalProtein.textContent = totalProtein;
+            elements.totalCarbs.textContent = totalCarbs;
+            elements.totalFat.textContent = totalFat;
+            
+            // Update hero stats
+            elements.heroProtein.textContent = `${totalProtein}g`;
+            elements.heroCalories.textContent = totalCalories;
+            
+            // Update progress bars
+            elements.proteinProgress.style.width = `${proteinPercent}%`;
+            elements.caloriesProgress.style.width = `${caloriesPercent}%`;
+            elements.remainingProgress.style.width = `${remainingPercent}%`;
+            
+            // Update food log table
+            updateFoodLogTable();
+            
+            // Update visualization
+            updateVisualization();
+            
+            // Save to storage
+            saveToStorage();
+        }
+
+        // Update food log table
+        function updateFoodLogTable() {
+            // Clear table except header
+            elements.foodLogTable.innerHTML = '';
+            
+            if (state.foods.length === 0) {
+                elements.foodLogTable.appendChild(elements.noFoodsRow);
+                elements.noFoodsRow.style.display = '';
+                return;
+            }
+            
+            elements.noFoodsRow.style.display = 'none';
+            
+            // Add each food to the table
+            state.foods.forEach((food, index) => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${food.name}</td>
+                    <td>${food.calories}</td>
+                    <td>${food.protein}</td>
+                    <td>${food.carbs || 0}</td>
+                    <td>${food.fat || 0}</td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="action-btn edit" data-index="${index}" title="Edit">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="action-btn delete" data-index="${index}" title="Delete">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </td>
+                `;
+                elements.foodLogTable.appendChild(row);
+            });
+            
+            // Add event listeners to action buttons
+            document.querySelectorAll('.action-btn.delete').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const index = parseInt(this.parentElement.querySelector('.delete').getAttribute('data-index'));
+                    deleteFood(index);
+                });
+            });
+            
+            document.querySelectorAll('.action-btn.edit').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const index = parseInt(this.getAttribute('data-index'));
+                    editFood(index);
+                });
+            });
+        }
+
+        // Update visualization charts
+        function updateVisualization() {
+            let totalCalories = 0;
+            let totalProtein = 0;
+            let totalCarbs = 0;
+            let totalFat = 0;
+            
+            state.foods.forEach(food => {
+                totalCalories += parseInt(food.calories) || 0;
+                totalProtein += parseInt(food.protein) || 0;
+                totalCarbs += parseInt(food.carbs) || 0;
+                totalFat += parseInt(food.fat) || 0;
+            });
+            
+            // Update macronutrient chart
+            const macronutrientChart = document.getElementById('macronutrient-chart');
+            if (totalCalories > 0) {
+                const proteinCalories = totalProtein * 4;
+                const carbsCalories = totalCarbs * 4;
+                const fatCalories = totalFat * 9;
+                
+                const proteinPercent = (proteinCalories / totalCalories * 100).toFixed(1);
+                const carbsPercent = (carbsCalories / totalCalories * 100).toFixed(1);
+                const fatPercent = (fatCalories / totalCalories * 100).toFixed(1);
+                
+                // Create pie chart visualization
+                macronutrientChart.innerHTML = `
+                    <div style="display: flex; flex-direction: column; height: 100%; width: 100%;">
+                        <div style="display: flex; height: 200px; margin-bottom: 20px; align-items: center; justify-content: center;">
+                            <div style="position: relative; width: 200px; height: 200px;">
+                                <!-- Pie chart using conic gradients -->
+                                <div style="position: absolute; width: 200px; height: 200px; border-radius: 50%; background: conic-gradient(
+                                    #ff6b6b 0deg ${proteinPercent * 3.6}deg,
+                                    #4d96ff ${proteinPercent * 3.6}deg ${(parseFloat(proteinPercent) + parseFloat(carbsPercent)) * 3.6}deg,
+                                    #ffa502 ${(parseFloat(proteinPercent) + parseFloat(carbsPercent)) * 3.6}deg 360deg
+                                );"></div>
+                                <div style="position: absolute; width: 100px; height: 100px; background: white; border-radius: 50%; top: 50px; left: 50px;"></div>
+                            </div>
+                        </div>
+                        <div style="display: flex; justify-content: center; gap: 30px; margin-bottom: 20px;">
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <div style="width: 20px; height: 20px; background: #ff6b6b; border-radius: 4px;"></div>
+                                <span>Protein: ${proteinPercent}%</span>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <div style="width: 20px; height: 20px; background: #4d96ff; border-radius: 4px;"></div>
+                                <span>Carbs: ${carbsPercent}%</span>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <div style="width: 20px; height: 20px; background: #ffa502; border-radius: 4px;"></div>
+                                <span>Fat: ${fatPercent}%</span>
+                            </div>
+                        </div>
+                        <div style="margin-top: auto;">
+                            <p><strong>Total Calories:</strong> ${totalCalories}</p>
+                            <p><strong>Protein:</strong> ${totalProtein}g (${proteinCalories.toFixed(0)} cal)</p>
+                            <p><strong>Carbs:</strong> ${totalCarbs}g (${carbsCalories.toFixed(0)} cal)</p>
+                            <p><strong>Fat:</strong> ${totalFat}g (${fatCalories.toFixed(0)} cal)</p>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            // Update progress chart
+            const progressChart = document.getElementById('progress-chart');
+            const calorieProgress = Math.min(100, (totalCalories / state.dailyCalorieTarget * 100)).toFixed(1);
+            const proteinProgress = Math.min(100, (totalProtein / state.dailyProteinTarget * 100)).toFixed(1);
+            const waterProgress = Math.min(100, (0 / state.dailyWaterTarget * 100)).toFixed(1); // Water intake not tracked in this version
+            
+            progressChart.innerHTML = `
+                <div style="display: flex; flex-direction: column; height: 100%; justify-content: center; padding: 20px;">
+                    <div style="margin-bottom: 30px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                            <span><strong>Calories:</strong> ${totalCalories} / ${state.dailyCalorieTarget}</span>
+                            <span>${calorieProgress}%</span>
+                        </div>
+                        <div style="height: 20px; background-color: #ecf0f1; border-radius: 10px; overflow: hidden;">
+                            <div style="height: 100%; width: ${calorieProgress}%; background: linear-gradient(to right, #4d96ff, #6bc5ff); transition: width 1s ease;"></div>
+                        </div>
+                    </div>
+                    <div style="margin-bottom: 30px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                            <span><strong>Protein:</strong> ${totalProtein}g / ${state.dailyProteinTarget}g</span>
+                            <span>${proteinProgress}%</span>
+                        </div>
+                        <div style="height: 20px; background-color: #ecf0f1; border-radius: 10px; overflow: hidden;">
+                            <div style="height: 100%; width: ${proteinProgress}%; background: linear-gradient(to right, #ff6b6b, #ff9a9e); transition: width 1s ease;"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                            <span><strong>Water:</strong> 0ml / ${state.dailyWaterTarget}ml</span>
+                            <span>${waterProgress}%</span>
+                        </div>
+                        <div style="height: 20px; background-color: #ecf0f1; border-radius: 10px; overflow: hidden;">
+                            <div style="height: 100%; width: ${waterProgress}%; background: linear-gradient(to right, #00c9a7, #7bed9f); transition: width 1s ease;"></div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Add food to log
+        function addFood() {
+            const name = elements.foodName.value.trim();
+            const calories = elements.foodCalories.value.trim();
+            const protein = elements.foodProtein.value.trim();
+            const carbs = elements.foodCarbs.value.trim();
+            const fat = elements.foodFat.value.trim();
+            
+            // Validate inputs
+            if (!name || !calories || !protein) {
+                showNotification('Please fill in at least food name, calories, and protein', 'warning');
+                return;
+            }
+            
+            // Create food object
+            const food = {
+                name,
+                calories: parseInt(calories) || 0,
+                protein: parseInt(protein) || 0,
+                carbs: parseInt(carbs) || 0,
+                fat: parseInt(fat) || 0,
+                timestamp: new Date().toISOString(),
+                id: Date.now()
+            };
+            
+            // Add to state
+            state.foods.push(food);
+            
+            // Update UI
+            updateDashboard();
+            
+            // Clear form
+            elements.foodName.value = '';
+            elements.foodCalories.value = '';
+            elements.foodProtein.value = '';
+            elements.foodCarbs.value = '0';
+            elements.foodFat.value = '0';
+            
+            // Show success message
+            showNotification(`${name} added to your food log!`, 'success');
+        }
+
+        // Edit food
+        function editFood(index) {
+            const food = state.foods[index];
+            
+            // Fill form with food data
+            elements.foodName.value = food.name;
+            elements.foodCalories.value = food.calories;
+            elements.foodProtein.value = food.protein;
+            elements.foodCarbs.value = food.carbs;
+            elements.foodFat.value = food.fat;
+            
+            // Remove food from list
+            state.foods.splice(index, 1);
+            
+            // Update UI
+            updateDashboard();
+            
+            // Show notification
+            showNotification(`Editing ${food.name}. Update values and click "Add Food" to save changes.`, 'info');
+            
+            // Scroll to food input section
+            document.querySelector('.food-input-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Delete food from log
+        function deleteFood(index) {
+            const foodName = state.foods[index].name;
+            state.foods.splice(index, 1);
+            updateDashboard();
+            showNotification(`${foodName} removed from log`, 'info');
+        }
+
+        // Clear all foods
+        function clearFoods() {
+            if (state.foods.length === 0) return;
+            
+            if (confirm('Are you sure you want to clear all foods from your log?')) {
+                state.foods = [];
+                updateDashboard();
+                showNotification('All foods cleared from log', 'info');
+            }
+        }
+
+        // Save as meal
+        function saveMeal() {
+            if (state.foods.length === 0) {
+                showNotification('No foods to save as a meal', 'warning');
+                return;
+            }
+            
+            const mealName = prompt('Enter a name for this meal:');
+            if (!mealName) return;
+            
+            // Calculate totals for the meal
+            let totalCalories = 0;
+            let totalProtein = 0;
+            let totalCarbs = 0;
+            let totalFat = 0;
+            
+            state.foods.forEach(food => {
+                totalCalories += parseInt(food.calories) || 0;
+                totalProtein += parseInt(food.protein) || 0;
+                totalCarbs += parseInt(food.carbs) || 0;
+                totalFat += parseInt(food.fat) || 0;
+            });
+            
+            // Create meal object
+            const meal = {
+                name: mealName,
+                calories: totalCalories,
+                protein: totalProtein,
+                carbs: totalCarbs,
+                fat: totalFat,
+                foods: [...state.foods],
+                timestamp: new Date().toISOString(),
+                id: Date.now()
+            };
+            
+            // Add to meals
+            state.meals.push(meal);
+            saveToStorage();
+            
+            showNotification(`Meal "${mealName}" saved! You can now clear the current foods and add this meal later.`, 'success');
+        }
+
+        // Export data
+        function exportData() {
+            const data = {
+                profile: state.userProfile,
+                foods: state.foods,
+                meals: state.meals,
+                summary: {
+                    totalCalories: state.foods.reduce((sum, food) => sum + (parseInt(food.calories) || 0), 0),
+                    totalProtein: state.foods.reduce((sum, food) => sum + (parseInt(food.protein) || 0), 0),
+                    totalCarbs: state.foods.reduce((sum, food) => sum + (parseInt(food.carbs) || 0), 0),
+                    totalFat: state.foods.reduce((sum, food) => sum + (parseInt(food.fat) || 0), 0),
+                    date: new Date().toISOString()
+                }
+            };
+            
+            const dataStr = JSON.stringify(data, null, 2);
+            const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+            
+            const exportFileDefaultName = `fittrack-data-${new Date().toISOString().slice(0,10)}.json`;
+            
+            const linkElement = document.createElement('a');
+            linkElement.setAttribute('href', dataUri);
+            linkElement.setAttribute('download', exportFileDefaultName);
+            linkElement.click();
+            
+            showNotification('Data exported successfully!', 'success');
+        }
+
+        // Quick add common foods
+        function quickAddCommonFoods() {
+            const commonFoods = [
+                { name: "Grilled Chicken Breast (100g)", calories: 165, protein: 31, carbs: 0, fat: 3.6 },
+                { name: "Brown Rice (1 cup)", calories: 216, protein: 5, carbs: 45, fat: 1.8 },
+                { name: "Broccoli (100g)", calories: 55, protein: 3.7, carbs: 11, fat: 0.6 },
+                { name: "Greek Yogurt (200g)", calories: 130, protein: 20, carbs: 9, fat: 0 }
+            ];
+            
+            // Add each common food
+            commonFoods.forEach(food => {
+                state.foods.push({
+                    ...food,
+                    timestamp: new Date().toISOString(),
+                    id: Date.now()
+                });
+            });
+            
+            updateDashboard();
+            showNotification('Added 4 common healthy foods to your log!', 'success');
+        }
+
+        // Calculate calorie needs
+        function calculateCalorieNeeds() {
+            const age = parseInt(document.getElementById('age').value) || 30;
+            const gender = document.getElementById('gender').value;
+            const weight = parseFloat(document.getElementById('weight').value) || 75;
+            const height = parseFloat(document.getElementById('height').value) || 175;
+            const activity = parseFloat(document.getElementById('activity').value) || 1.55;
+            const goal = document.getElementById('goal').value;
+            
+            // Save to user profile
+            state.userProfile.age = age;
+            state.userProfile.gender = gender;
+            state.userProfile.weight = weight;
+            state.userProfile.height = height;
+            state.userProfile.activity = activity;
+            state.userProfile.goal = goal;
+            
+            // Calculate BMR using Mifflin-St Jeor Equation
+            let bmr;
+            if (gender === 'male') {
+                bmr = 10 * weight + 6.25 * height - 5 * age + 5;
+            } else {
+                bmr = 10 * weight + 6.25 * height - 5 * age - 161;
+            }
+            
+            // Calculate TDEE
+            const tdee = bmr * activity;
+            
+            // Adjust based on goal
+            let dailyCalories;
+            if (goal === 'lose') {
+                dailyCalories = tdee - 500;
+            } else if (goal === 'gain') {
+                dailyCalories = tdee + 300;
+            } else {
+                dailyCalories = tdee;
+            }
+            
+            // Round to nearest 10
+            dailyCalories = Math.round(dailyCalories / 10) * 10;
+            
+            // Update state
+            state.dailyCalorieTarget = dailyCalories;
+            state.dailyProteinTarget = Math.round(weight * 2); // 2g per kg for muscle building
+            
+            // Update UI
+            elements.calorieResultValue.textContent = `${dailyCalories} calories`;
+            elements.proteinTarget.textContent = `${state.dailyProteinTarget}g`;
+            elements.caloriesTarget.textContent = dailyCalories;
+            
+            // Update dashboard
+            updateDashboard();
+            
+            // Update result details
+            const proteinCalories = state.dailyProteinTarget * 4;
+            const remainingCalories = dailyCalories - proteinCalories;
+            const carbCalories = remainingCalories * 0.55; // 55% of remaining for carbs
+            const fatCalories = remainingCalories * 0.45; // 45% of remaining for fats
+            
+            const carbGrams = Math.round(carbCalories / 4);
+            const fatGrams = Math.round(fatCalories / 9);
+            
+            elements.resultProtein.textContent = `${state.dailyProteinTarget}g`;
+            elements.resultCarbs.textContent = `${carbGrams}g`;
+            elements.resultFat.textContent = `${fatGrams}g`;
+        }
+
+        // Calculate protein needs
+        function calculateProteinNeeds() {
+            const weight = parseFloat(document.getElementById('protein-weight').value) || 75;
+            const goal = document.getElementById('protein-goal').value;
+            const frequency = document.getElementById('protein-frequency').value;
+            
+            // Base protein multiplier based on goal
+            let multiplier;
+            switch(goal) {
+                case 'sedentary': multiplier = 0.8; break;
+                case 'general': multiplier = 1.2; break;
+                case 'endurance': multiplier = 1.4; break;
+                case 'muscle': multiplier = 1.8; break;
+                case 'cutting': multiplier = 2.2; break;
+                default: multiplier = 1.2;
+            }
+            
+            // Adjust based on workout frequency
+            switch(frequency) {
+                case '1-2': multiplier *= 0.9; break;
+                case '5-6': multiplier *= 1.1; break;
+                case 'daily': multiplier *= 1.2; break;
+                // 3-4 days is default (no adjustment)
+            }
+            
+            // Calculate protein needs
+            const proteinNeeds = Math.round(weight * multiplier);
+            
+            // Update UI
+            elements.proteinResultValue.textContent = `${proteinNeeds}g protein per day`;
+            
+            // Update state if user wants to apply this
+            state.dailyProteinTarget = proteinNeeds;
+            elements.proteinTarget.textContent = `${proteinNeeds}g`;
+            updateDashboard();
+        }
+
+        // Calculate BMR
+        function calculateBMR() {
+            const age = parseInt(document.getElementById('bmr-age').value) || 30;
+            const gender = document.getElementById('bmr-gender').value;
+            const weight = parseFloat(document.getElementById('bmr-weight').value) || 75;
+            const height = parseFloat(document.getElementById('bmr-height').value) || 175;
+            
+            // Calculate BMR using Mifflin-St Jeor Equation
+            let bmr;
+            if (gender === 'male') {
+                bmr = 10 * weight + 6.25 * height - 5 * age + 5;
+            } else {
+                bmr = 10 * weight + 6.25 * height - 5 * age - 161;
+            }
+            
+            // Round to nearest 10
+            bmr = Math.round(bmr / 10) * 10;
+            
+            // Update UI
+            elements.bmrResultValue.textContent = `${bmr} calories/day`;
+        }
+
+        // Calculate body fat percentage
+        function calculateBodyFat() {
+            const gender = elements.bodyFatGender.value;
+            const waist = parseFloat(document.getElementById('waist').value) || 85;
+            const neck = parseFloat(document.getElementById('neck').value) || 40;
+            const hips = parseFloat(document.getElementById('hips').value) || 95;
+            
+            let bodyFatPercentage;
+            
+            if (gender === 'male') {
+                // Navy method for men
+                bodyFatPercentage = 495 / (1.0324 - 0.19077 * Math.log10(waist - neck) + 0.15456 * Math.log10(175)) - 450;
+            } else {
+                // Navy method for women
+                bodyFatPercentage = 495 / (1.29579 - 0.35004 * Math.log10(waist + hips - neck) + 0.22100 * Math.log10(175)) - 450;
+            }
+            
+            // Ensure it's a reasonable value
+            bodyFatPercentage = Math.max(5, Math.min(50, bodyFatPercentage));
+            
+            // Update UI
+            elements.bodyFatResultValue.textContent = `${bodyFatPercentage.toFixed(1)}%`;
+        }
+
+        // Calculate water needs
+        function calculateWaterNeeds() {
+            const weight = parseFloat(document.getElementById('water-weight').value) || 75;
+            const activity = parseFloat(document.getElementById('water-activity').value) || 1.2;
+            const climate = parseFloat(document.getElementById('water-climate').value) || 1.2;
+            
+            // Base water needs: 30-35ml per kg of body weight
+            let waterNeeds = weight * 33; // Average of 30-35ml
+            
+            // Adjust for activity and climate
+            waterNeeds = waterNeeds * activity * climate;
+            
+            // Convert to liters and round to 1 decimal
+            const waterLiters = (waterNeeds / 1000).toFixed(1);
+            
+            // Update state
+            state.dailyWaterTarget = Math.round(waterNeeds);
+            
+            // Update UI
+            elements.waterResultValue.textContent = `${waterLiters} Liters`;
+            elements.resultWater.textContent = `${waterLiters}L`;
+        }
+
+        // Update body fat form based on gender
+        function updateBodyFatForm() {
+            const gender = elements.bodyFatGender.value;
+            if (gender === 'female') {
+                elements.hipGroup.style.display = 'block';
+            } else {
+                elements.hipGroup.style.display = 'none';
+            }
+        }
+
+        // Chatbot functions
+        function addUserMessage(message) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'message user';
+            messageDiv.textContent = message;
+            elements.chatbotMessages.appendChild(messageDiv);
+            elements.chatbotMessages.scrollTop = elements.chatbotMessages.scrollHeight;
+        }
+
+        function addBotMessage(message, foodData = null) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'message bot';
+            
+            if (foodData) {
+                messageDiv.innerHTML = `
+                    <p>${message}</p>
+                    <div class="food-info">
+                        <h5>Nutrition Facts for ${foodData.name}</h5>
+                        <div class="food-info-grid">
+                            <div class="food-info-item">
+                                <div class="food-info-value">${foodData.calories}</div>
+                                <div>Calories</div>
+                            </div>
+                            <div class="food-info-item">
+                                <div class="food-info-value">${foodData.protein}g</div>
+                                <div>Protein</div>
+                            </div>
+                            <div class="food-info-item">
+                                <div class="food-info-value">${foodData.carbs}g</div>
+                                <div>Carbs</div>
+                            </div>
+                            <div class="food-info-item">
+                                <div class="food-info-value">${foodData.fat}g</div>
+                                <div>Fat</div>
+                            </div>
+                        </div>
+                        <p><strong>Serving:</strong> ${foodData.serving}</p>
+                        <p><strong>Benefits:</strong> ${foodData.benefits}</p>
+                        <button class="btn btn-primary mt-4" id="add-to-log" style="padding: 10px 20px; font-size: 0.9rem;">
+                            <i class="fas fa-plus"></i> Add to Food Log
+                        </button>
+                    </div>
+                `;
+                
+                // Add event listener to the button after it's added to DOM
+                setTimeout(() => {
+                    const addButton = messageDiv.querySelector('#add-to-log');
+                    if (addButton) {
+                        addButton.addEventListener('click', () => {
+                            // Add the food to the log
+                            const food = {
+                                name: foodData.name,
+                                calories: foodData.calories,
+                                protein: foodData.protein,
+                                carbs: foodData.carbs,
+                                fat: foodData.fat,
+                                timestamp: new Date().toISOString(),
+                                id: Date.now()
+                            };
+                            
+                            state.foods.push(food);
+                            updateDashboard();
+                            
+                            // Show notification
+                            showNotification(`${foodData.name} added to your food log!`, 'success');
+                            
+                            // Add confirmation message
+                            addBotMessage(`I've added ${foodData.name} to your food log! It contains ${foodData.calories} calories, ${foodData.protein}g protein, ${foodData.carbs}g carbs, and ${foodData.fat}g fat.`);
+                        });
+                    }
+                }, 100);
+            } else {
+                messageDiv.textContent = message;
+            }
+            
+            elements.chatbotMessages.appendChild(messageDiv);
+            elements.chatbotMessages.scrollTop = elements.chatbotMessages.scrollHeight;
+        }
+
+        function processChatbotMessage(message) {
+            const lowerMessage = message.toLowerCase().trim();
+            
+            // Check for greeting
+            if (lowerMessage.includes('hello') || lowerMessage.includes('hi') || lowerMessage.includes('hey')) {
+                addBotMessage("Hello! I'm your nutrition assistant. Ask me about any food and I'll tell you its nutritional information!");
+                return;
+            }
+            
+            // Check for help
+            if (lowerMessage.includes('help') || lowerMessage.includes('what can you do')) {
+                addBotMessage("I can provide nutrition information for various foods. Just type the name of a food (like 'chicken', 'banana', 'broccoli', 'salmon', 'eggs', etc.) and I'll give you detailed nutrition facts!");
+                return;
+            }
+            
+            // Check for thank you
+            if (lowerMessage.includes('thank') || lowerMessage.includes('thanks')) {
+                addBotMessage("You're welcome! Let me know if you need information about any other foods.");
+                return;
+            }
+            
+            // Search for food in database
+            let foundFood = null;
+            let foodName = '';
+            
+            for (const [key, data] of Object.entries(foodDatabase)) {
+                if (lowerMessage.includes(key)) {
+                    foundFood = { ...data, name: key.charAt(0).toUpperCase() + key.slice(1) };
+                    foodName = key;
+                    break;
+                }
+            }
+            
+            // Check for partial matches
+            if (!foundFood) {
+                // Try to find partial matches
+                for (const [key, data] of Object.entries(foodDatabase)) {
+                    const words = lowerMessage.split(' ');
+                    for (const word of words) {
+                        if (word.length > 3 && key.includes(word)) {
+                            foundFood = { ...data, name: key.charAt(0).toUpperCase() + key.slice(1) };
+                            foodName = key;
+                            break;
+                        }
+                    }
+                    if (foundFood) break;
+                }
+            }
+            
+            if (foundFood) {
+                addBotMessage(`Here's the nutritional information for ${foundFood.name}:`, foundFood);
+            } else {
+                addBotMessage("I'm not sure I know about that food. Try asking about common foods like chicken, banana, broccoli, salmon, eggs, oatmeal, avocado, brown rice, greek yogurt, almonds, apple, spinach, sweet potato, quinoa, or tuna.");
+            }
+        }
+
+        // Show notification
+        function showNotification(message, type = 'info') {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 15px 25px;
+                border-radius: 10px;
+                color: white;
+                font-weight: 600;
+                z-index: 10000;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+                animation: slideIn 0.3s ease;
+                max-width: 400px;
+                display: flex;
+                align-items: center;
+                gap: 15px;
+            `;
+            
+            // Set icon and background color based on type
+            let icon = 'info-circle';
+            if (type === 'success') {
+                notification.style.backgroundColor = 'var(--success)';
+                icon = 'check-circle';
+            } else if (type === 'danger') {
+                notification.style.backgroundColor = 'var(--danger)';
+                icon = 'exclamation-circle';
+            } else if (type === 'warning') {
+                notification.style.backgroundColor = 'var(--warning)';
+                icon = 'exclamation-triangle';
+            } else {
+                notification.style.backgroundColor = 'var(--primary)';
+            }
+            
+            notification.innerHTML = `
+                <i class="fas fa-${icon}" style="font-size: 1.5rem;"></i>
+                <span>${message}</span>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Remove after 4 seconds
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        document.body.removeChild(notification);
+                    }
+                }, 300);
+            }, 4000);
+            
+            // Add CSS for animations if not already present
+            if (!document.getElementById('notification-styles')) {
+                const style = document.createElement('style');
+                style.id = 'notification-styles';
+                style.textContent = `
+                    @keyframes slideIn {
+                        from { transform: translateX(100%); opacity: 0; }
+                        to { transform: translateX(0); opacity: 1; }
+                    }
+                    @keyframes slideOut {
+                        from { transform: translateX(0); opacity: 1; }
+                        to { transform: translateX(100%); opacity: 0; }
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+        }
+
+        // Set up event listeners
+        function setupEventListeners() {
+            // Add food button
+            elements.addFoodBtn.addEventListener('click', addFood);
+            
+            // Clear foods button
+            elements.clearFoodsBtn.addEventListener('click', clearFoods);
+            
+            // Save meal button
+            elements.saveMealBtn.addEventListener('click', saveMeal);
+            
+            // Export data button
+            elements.exportDataBtn.addEventListener('click', exportData);
+            
+            // Quick add button
+            elements.quickAddBtn.addEventListener('click', quickAddCommonFoods);
+            
+            // Allow Enter key to add food in form fields
+            [elements.foodName, elements.foodCalories, elements.foodProtein, elements.foodCarbs, elements.foodFat].forEach(input => {
+                input.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        addFood();
+                    }
+                });
+            });
+            
+            // Tab switching
+            elements.tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const tabId = this.getAttribute('data-tab');
+                    
+                    // Update active tab
+                    elements.tabs.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Show active tab content
+                    elements.tabContents.forEach(content => {
+                        content.classList.remove('active');
+                    });
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+            
+            // Calculator buttons
+            elements.calculateCaloriesBtn.addEventListener('click', calculateCalorieNeeds);
+            elements.calculateProteinBtn.addEventListener('click', calculateProteinNeeds);
+            elements.calculateBmrBtn.addEventListener('click', calculateBMR);
+            elements.calculateBodyFatBtn.addEventListener('click', calculateBodyFat);
+            elements.calculateWaterBtn.addEventListener('click', calculateWaterNeeds);
+            
+            // Auto-calculate when form inputs change
+            document.getElementById('calorie-form').addEventListener('input', calculateCalorieNeeds);
+            document.getElementById('protein-form').addEventListener('input', calculateProteinNeeds);
+            document.getElementById('bmr-form').addEventListener('input', calculateBMR);
+            document.getElementById('body-fat-form').addEventListener('input', calculateBodyFat);
+            document.getElementById('water-form').addEventListener('input', calculateWaterNeeds);
+            
+            // Body fat gender change
+            elements.bodyFatGender.addEventListener('change', updateBodyFatForm);
+            
+            // Chatbot
+            elements.chatbotSend.addEventListener('click', () => {
+                const message = elements.chatbotInput.value.trim();
+                if (message) {
+                    addUserMessage(message);
+                    elements.chatbotInput.value = '';
+                    setTimeout(() => {
+                        processChatbotMessage(message);
+                    }, 500);
+                }
+            });
+            
+            elements.chatbotInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    elements.chatbotSend.click();
+                }
+            });
+            
+            // Chatbot toggle
+            elements.chatbotToggle.addEventListener('click', () => {
+                document.getElementById('chatbot').scrollIntoView({ behavior: 'smooth' });
+            });
+            
+            // Mobile navigation
+            elements.mobileMenuBtn.addEventListener('click', () => {
+                elements.mobileNavOverlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+            
+            elements.mobileNavClose.addEventListener('click', () => {
+                elements.mobileNavOverlay.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            });
+            
+            // Close mobile nav when clicking a link
+            document.querySelectorAll('.mobile-nav a').forEach(link => {
+                link.addEventListener('click', () => {
+                    elements.mobileNavOverlay.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                });
+            });
+            
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        // Update active nav link
+                        document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+                        this.classList.add('active');
+                        
+                        // Scroll to target
+                        targetElement.scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+            });
+            
+            // Footer tab links
+            document.querySelectorAll('.footer-links a[data-tab]').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const tabId = this.getAttribute('data-tab');
+                    
+                    // Find and click the corresponding tab
+                    elements.tabs.forEach(tab => {
+                        if (tab.getAttribute('data-tab') === tabId) {
+                            tab.click();
+                        }
+                    });
+                    
+                    // Scroll to calculators section
+                    document.getElementById('calculators').scrollIntoView({ behavior: 'smooth' });
+                });
+            });
+            
+            // Add some sample foods on first visit
+            if (state.foods.length === 0 && !localStorage.getItem('fitTrackSampleAdded')) {
+                addSampleFoods();
+                localStorage.setItem('fitTrackSampleAdded', 'true');
+            }
+        }
+
+        // Add sample foods for first-time users
+        function addSampleFoods() {
+            const sampleFoods = [
+                { name: "Greek Yogurt (200g)", calories: 130, protein: 20, carbs: 9, fat: 0 },
+                { name: "Grilled Chicken Breast", calories: 165, protein: 31, carbs: 0, fat: 3.6 },
+                { name: "Brown Rice (1 cup)", calories: 216, protein: 5, carbs: 45, fat: 1.8 },
+                { name: "Protein Shake", calories: 120, protein: 25, carbs: 3, fat: 1 }
+            ];
+            
+            sampleFoods.forEach(food => {
+                state.foods.push({
+                    ...food,
+                    timestamp: new Date().toISOString(),
+                    id: Date.now()
+                });
+            });
+            
+            updateDashboard();
+            showNotification("Sample foods added to get you started! Feel free to modify or delete them.", 'info');
+        }
+
+        // Initialize the app when DOM is loaded
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
